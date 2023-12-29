@@ -7,9 +7,9 @@ The Button+ main display can have several display items, listening to MQTT topic
 
 Attribute | Topic | Eventtype | Future | Home Assistant
  --- | --- | --- | --- | ---
- Value | `buttonplus/<deviceID>/main/<sequence number>/value`  | 15 | | sensor
- Label above the value | `buttonplus/<deviceID>/main/<sequence number>/label`  | 16 | x | sensor attribute
- Unit of measurement | `buttonplus/<deviceID>/main/<sequence number>/uom` |  17 | x | sensor attribute
+ Value | `buttonplus/<deviceID>/screen/<sequence number>/value`  | 15 | | sensor
+ Label above the value | `buttonplus/<deviceID>/screen/<sequence number>/label`  | 16 | x | sensor attribute
+ Unit of measurement | `buttonplus/<deviceID>/screen/<sequence number>/uom` |  17 | x | sensor attribute
 
 Each display item has additional attributes which can be set in the Button+ software. These attributes are available in Home Assistant as an attribute of the sensor.
 
@@ -36,19 +36,27 @@ Naming convention for the display item sensors:
 `sensor.<deviceID>_displayitem_<sequence number>`
 
 ## Buttons
-Each button has a button, a display a front LED and a wall LED. The device will publish topics (P) and subscribe to topics (S).
+Each button has a button, a display a front LED and a wall LED. The device will publish topics (P) and subscribe to topics (S). The button state can be `pressed`, `released`, `double_click`, `triple_click`, `long_press`.
 Attribute | Topic | P/S | value | Home Assistant
 --- | --- | --- | --- | ---
-click | `buttonplus/<deviceID>/bars/<buttonID>/click` | P | true/false | binary_sensor
-longclick | `buttonplus/<deviceID>/bars/<buttonID>/longclick` | P | true/false | attribute
-label | `buttonplus/<deviceID>/bars/<buttonID>/label` | S | text | attribute
-toplabel | `buttonplus/<deviceID>/bars/<buttonID>/toplabel` | S | text | attribute
-unit | `buttonplus/<deviceID>/bars/<buttonID>/uom` | S | text | attribute
-label | `buttonplus/<deviceID>/bars/<buttonID>/label` | S | text | attribute
-led_front | `buttonplus/<deviceID>/bars/<buttonID>/led_front` | S | true/false | attribute
-ledcolorfront | `buttonplus/<deviceID>/bars/<buttonID>/ledcolorfront` | S | decimal color (for instance 15140872) | attribute
-led_wall | `buttonplus/<deviceID>/bars/<buttonID>/led_wall` | S | true/false | attribute
-ledcolorwall | `buttonplus/<deviceID>/bars/<buttonID>/ledcolorwall` | S | decimal color (for instance 15140872) | attribute
+click | `buttonplus/<deviceID>/button/<buttonID>/state` | P | text | sensor
+label | `buttonplus/<deviceID>/button/<buttonID>/label` | S | text | attribute
+toplabel | `buttonplus/<deviceID>/button/<buttonID>/toplabel` | S | text | attribute
+unit | `buttonplus/<deviceID>/button/<buttonID>/uom` | S | text | attribute
+label | `buttonplus/<deviceID>/button/<buttonID>/label` | S | text | attribute
+led_front | `buttonplus/<deviceID>/button/<buttonID>/led_front` | S | true/false | attribute
+ledcolorfront | `buttonplus/<deviceID>/button/<buttonID>/ledcolorfront` | S | decimal color (for instance 15140872) | attribute
+led_wall | `buttonplus/<deviceID>/button/<buttonID>/led_wall` | S | true/false | attribute
+ledcolorwall | `buttonplus/<deviceID>/button/<buttonID>/ledcolorwall` | S | decimal color (for instance 15140872) | attribute
+
+button state | Issued when | Implemented
+--- | --- | ---
+`pressed` | Button is pressed (no matter how long)
+`released` | Button is released (no matter after how long/often) | Future
+`double_click` | Button is pressed twice in short time | Future
+`triple_click`| Button is pressed three times in short time | Future
+`long_press` | Button is held for n seconds | Future
+
 
 ### Naming convention
 Naming convention for the button binary_sensors:
