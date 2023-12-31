@@ -10,6 +10,7 @@ eventtype | payload |type| description
 --- | --- | --- | ---
 0 | text | Pub| publishes payload text on click
 1 | text |Pub| publishes payload text on long press
+2 | text | Pub| publishes payload text on release (not in WebUI)
 8 | text |Sub| Blue LED, front and wall. On when topic has payload text
 9 | text |Sub| Red LED, front and wall. On when topic has payload text
 10 | text |Sub| Green LED, front and wall. On when topic has payload text
