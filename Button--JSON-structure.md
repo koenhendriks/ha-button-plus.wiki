@@ -14,7 +14,7 @@ eventtype | payload |type| description
 8 | text |Sub| Blue LED, front and wall. On when topic has payload text
 9 | text |Sub| Red LED, front and wall. On when topic has payload text
 10 | text |Sub| Green LED, front and wall. On when topic has payload text
-11 | "" |Sub| Label text, updates to received payload
+11 | key to be omitted |Sub| Label text, updates to received payload. Avoid setting `payload` in the JSON
 12 | "" |Sub| Toplabel text, updates to received payload
 13 | decimal color |Sub| Sets front and wall LED to payload color. 
 14 | text |Sub| Switches front and wall LED. On when topic has payload text
