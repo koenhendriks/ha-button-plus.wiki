@@ -7,9 +7,9 @@ The Button+ main display can have several display items, listening to MQTT topic
 
 Attribute | Topic | Eventtype | Future | Home Assistant
  --- | --- | --- | --- | ---
- Value | `buttonplus/<deviceID>/screen/<sequence number>/value`  | 15 | | sensor
- Label above the value | `buttonplus/<deviceID>/screen/<sequence number>/label`  | 16 | x | sensor attribute
- Unit of measurement | `buttonplus/<deviceID>/screen/<sequence number>/uom` |  17 | x | sensor attribute
+ Value | `buttonplus/<deviceID>/display/<sequence number>/value`  | 15 | | sensor
+ Label above the value | `buttonplus/<deviceID>/display/<sequence number>/label`  | 16 | x | sensor attribute
+ Unit of measurement | `buttonplus/<deviceID>/display/<sequence number>/uom` |  17 | x | sensor attribute
 
 Each display item has additional attributes which can be set in the Button+ software. These attributes are available in Home Assistant as an attribute of the sensor.
 
@@ -51,11 +51,11 @@ ledcolorwall | `buttonplus/<deviceID>/button/<buttonID>/ledcolorwall` | S | deci
 
 button state | Issued when | Implemented
 --- | --- | ---
-`pressed` | Button is pressed (no matter how long)
-`released` | Button is released (no matter after how long/often) | Future
+`press` | Button is pressed (no matter how long, on press) | Implemented
+`release` | Button is released (no matter after how long/often) | Implemented
 `double_click` | Button is pressed twice in short time | Future
 `triple_click`| Button is pressed three times in short time | Future
-`long_press` | Button is held for n seconds | Future
+`longpress` | Button is held for n seconds | Implemented
 
 
 ### Naming convention
